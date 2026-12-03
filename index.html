@@ -75,6 +75,52 @@
 
   .topbar nav a:hover { color: var(--navy); }
 
+  .topbar nav { align-items: center; }
+
+.nav-dropdown { position: relative; }
+
+.nav-dropbtn {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.nav-dropbtn:hover, .nav-dropdown.open .nav-dropbtn { color: var(--navy); }
+.nav-dropbtn .caret { display: inline-block; font-size: 11px; transition: transform 0.2s ease; }
+.nav-dropdown.open .caret { transform: rotate(180deg); }
+
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 160px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 12px 28px rgba(16, 25, 63, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 1000;
+}
+.nav-dropdown.open .nav-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.nav-menu a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+.nav-menu a:hover { background: var(--bg-soft); color: var(--navy); }
+
+  
+
   /* ---------- Hero ---------- */
   .hero {
     padding: 40px 0 80px;
@@ -533,12 +579,22 @@
 </head>
 <body>
 
-  <div class="topbar">
-    <span class="logo mono">A. DELEON</span>
-    <nav>
-      <a href="index.html#top">Home</a>
-    </nav>
-  </div>
+<div class="topbar">
+  <a href="index.html#top" class="logo mono">A. DELEON</a>
+  <nav>
+    <a href="index.html#top">Home</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#about">About</a>
+    <div class="nav-dropdown">
+      <button class="nav-dropbtn" type="button" aria-haspopup="true" aria-expanded="false">Contact <span class="caret">▾</span></button>
+      <div class="nav-menu" role="menu">
+        <a href="assets/Ashley_Deleon_Resume_S.pdf" target="_blank" rel="noopener noreferrer" role="menuitem">Resume</a>
+        <a href="https://www.linkedin.com/in/ashleyedeleon/" target="_blank" rel="noopener noreferrer" role="menuitem">LinkedIn</a>
+        <a href="mailto:deleonashley2004@gmail.com" role="menuitem">Email</a>
+      </div>
+    </div>
+  </nav>
+</div>
 
   <svg class="pond-fish" id="fish" viewBox="-8 0 50 24" xmlns="http://www.w3.org/2000/svg">
     <path class="fish-tail" d="M12 12 L-6 4 L-6 20 Z" fill="var(--blue)"/>
@@ -619,23 +675,15 @@
     </div>
   </section>
 
-  <section class="about-grid">
+ <section class="about-grid" id="about">
     <div class="wrap">
+      <!-- LEFT: Education -->
       <div class="education">
         <p class="section-label">Education</p>
         <div class="edu-card">
           <h3><img src="assets/duke-chapel-icon.png" alt="" class="edu-logo"> Duke University <span class="loc">Durham, NC</span></h3>
           <p><span class="label-blue">Major(s)</span>Computer Science & Political Science <span class="muted">(International Relations concentration)</span></p>
           <p><span class="label-blue">Minor</span>Computational Media</p>
-        </div>
-
-        <p class="section-label small">Relevant Coursework</p>
-        <div class="chip-row">
-          <span class="chip">Web-Based Multimedia Communications / Web Design</span>
-          <span class="chip">Anthropology of Design and UX</span>
-          <span class="chip">Computer Game Design</span>
-          <span class="chip">Video Journalism</span>
-          <span class="chip">Theories of Visual Media Studies</span>
         </div>
 
         <div class="edu-card" style="margin-top: 28px;">
@@ -645,6 +693,7 @@
         </div>
       </div>
 
+      <!-- RIGHT: Experience + Coursework -->
       <div class="experience">
         <p class="section-label">Relevant Experience</p>
         <div class="exp-card light">
@@ -655,9 +704,18 @@
           <span class="exp-role"><strong>RTX</strong>Product and AI Solutions Intern</span>
           <span class="exp-year">2023</span>
         </div>
+
+        <p class="section-label" style="margin-top: 36px;">Relevant Coursework</p>
+        <div class="chip-row">
+          <span class="chip">Web-Based Multimedia Communications / Web Design</span>
+          <span class="chip">Anthropology of Design and UX</span>
+          <span class="chip">Computer Game Design</span>
+          <span class="chip">Video Journalism</span>
+          <span class="chip">Theories of Visual Media Studies</span>
+        </div>
       </div>
     </div>
-  </section>
+  </section> 
 
   <section class="work" id="work">
     <div class="wrap">
@@ -868,6 +926,20 @@
     setInterval(() => { targets = collectTargets(); }, 4000);
   })();
 </script>
-
+<script>
+  // Contact dropdown
+  (function () {
+    const dd = document.querySelector('.nav-dropdown');
+    if (!dd) return;
+    const btn = dd.querySelector('.nav-dropbtn');
+    const setOpen = (open) => {
+      dd.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!dd.classList.contains('open')); });
+    document.addEventListener('click', (e) => { if (!dd.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  })();
+</script>
 </body>
 </html>
